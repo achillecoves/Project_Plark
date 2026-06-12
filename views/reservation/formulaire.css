@@ -1,0 +1,252 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --color-white:       #FFFFFF;
+    --color-surface:     #F7F6F3;
+    --color-green-light: #98C9A3;
+    --color-green:       #5BAE6E;
+    --color-text:        #2F3437;
+    --color-border:      #E6E6E6;
+    --primary:           var(--color-text);
+    --accent:            var(--color-green);
+    --surface:           var(--color-surface);
+    --white:             var(--color-white);
+    --text-muted:        #6b7b80;
+    --border:            var(--color-border);
+    --font-display:      'Satoshi', sans-serif;
+    --font-body:         'Inter', sans-serif;
+    --nav-height:        72px;
+}
+
+html { scroll-behavior: smooth; }
+
+body { font-family: var(--font-body); background: var(--surface); color: var(--primary); }
+
+/* ── Navbar ── */
+nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 5%; z-index: 100;
+    transition: box-shadow 0.3s;
+}
+
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+.nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 1.5rem;
+    color: var(--primary); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+}
+
+.logo-icon {
+    width: 36px; height: 36px; background: transparent;
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+
+.logo-icon img { width: 150%; height: 150%; object-fit: contain; border-radius: 6px; }
+
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+
+.nav-links a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn {
+    font-family: var(--font-body);
+    font-size: 0.875rem; font-weight: 500;
+    padding: 10px 22px; border-radius: 8px;
+    cursor: pointer; text-decoration: none; border: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+
+.btn-ghost { background: transparent; color: var(--primary); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--primary); }
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--color-green); transform: translateY(-1px); }
+
+/* ── Layout ── */
+.reservation-layout {
+    display: flex; min-height: 100vh;
+    padding-top: var(--nav-height);
+}
+
+/* ── Panneau gauche ── */
+.reservation-hero {
+    flex: 0 0 42%;
+    background: var(--primary);
+    padding: 56px 48px;
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 32px;
+}
+
+.back-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.55); font-size: 0.875rem;
+    text-decoration: none; transition: color 0.2s; align-self: flex-start;
+}
+
+.back-link:hover { color: var(--white); }
+
+.section-label {
+    color: var(--color-green-light);
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+}
+
+.reservation-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+    font-weight: 800; color: var(--white);
+    margin-top: 8px; line-height: 1.2;
+}
+
+.hero-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.95rem; margin-top: 6px; line-height: 1.6;
+}
+
+.place-info { display: flex; flex-direction: column; gap: 12px; }
+
+.place-info-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 14px 20px;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 12px;
+}
+
+.info-label {
+    font-size: 0.8rem; font-weight: 600;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 8px;
+}
+
+.info-label i { color: var(--color-green-light); }
+
+.info-value {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700; color: var(--white);
+}
+
+.hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(91,174,110,0.15);
+    border: 1px solid rgba(91,174,110,0.3);
+    border-radius: 100px; padding: 8px 16px;
+    color: var(--color-green-light); font-size: 0.82rem;
+    align-self: flex-start;
+}
+
+/* ── Panneau droit ── */
+.reservation-form-panel {
+    flex: 1; background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    padding: 48px 6%; overflow-y: auto;
+}
+
+.form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 36px 32px;
+    width: 100%; max-width: 440px;
+    display: flex; flex-direction: column; gap: 20px;
+}
+
+.form-card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700; color: var(--primary);
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+
+.form-group label {
+    font-size: 0.875rem; font-weight: 600; color: var(--primary);
+    display: flex; align-items: center; gap: 8px;
+}
+
+.form-group label i { color: var(--color-green); font-size: 0.85rem; }
+
+.form-group input {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 0.93rem;
+    color: var(--primary); background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 3px rgba(91,174,110,0.12);
+}
+
+.prix-total-block {
+    background: rgba(91,174,110,0.06);
+    border: 1px solid rgba(91,174,110,0.2);
+    border-radius: 12px; padding: 16px 20px;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 12px;
+}
+
+.prix-total-label {
+    font-size: 0.875rem; font-weight: 600; color: var(--text-muted);
+    display: flex; align-items: center; gap: 8px;
+}
+
+.prix-total-label i { color: var(--color-green); }
+
+.prix-total-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 800; color: var(--color-green);
+}
+
+.prix-total-value sup { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
+
+.btn-submit {
+    width: 100%; padding: 13px;
+    background: var(--primary); color: var(--white);
+    border: none; border-radius: 10px;
+    font-size: 0.97rem; font-weight: 700;
+    font-family: var(--font-display);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-submit:hover {
+    background: var(--color-green);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(91,174,110,0.25);
+}
+
+/* ── Footer ── */
+footer {
+    background: var(--primary);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 48px 8%;
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 20px;
+}
+
+.footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--white); }
+.footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+
+@media (max-width: 860px) {
+    .reservation-layout { flex-direction: column; min-height: auto; }
+    .reservation-hero { flex: none; padding: 32px 6%; }
+    .reservation-form-panel { padding: 36px 6% 60px; }
+}
