@@ -31,8 +31,7 @@ $username = $_SESSION['username'] ?? '';
     <li><a href="/reservation.php">Réserver</a></li>
   </ul>
   <div class="nav-actions">
-    <span class="btn btn-ghost"><i class="fa-solid fa-user"></i> <?= htmlspecialchars($username) ?></span>
-    <a href="/reservation.php?action=mes-reservations" class="btn btn-ghost">Mes réservations</a>
+    <a href="profile.php" class="btn btn-ghost"> <i class="fa-solid fa-user"> </i> <?= htmlspecialchars($username) ?> </a>
     <a href="/logout.php" class="btn btn-primary">Se déconnecter</a>
   </div>
 </nav>

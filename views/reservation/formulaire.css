@@ -170,30 +170,48 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
     padding-bottom: 16px; border-bottom: 1px solid var(--border);
 }
 
-.form-group { display: flex; flex-direction: column; gap: 7px; }
-
-.form-group label {
-    font-size: 0.875rem; font-weight: 600; color: var(--primary);
-    display: flex; align-items: center; gap: 8px;
+/* ── Récapitulatif ── */
+.recap-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-.form-group label i { color: var(--color-green); font-size: 0.85rem; }
-
-.form-group input {
-    width: 100%; padding: 11px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px; font-size: 0.93rem;
-    color: var(--primary); background: var(--white);
-    transition: border-color 0.2s, box-shadow 0.2s;
-    font-family: inherit;
+.recap-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
 }
 
-.form-group input:focus {
-    outline: none;
-    border-color: var(--color-green);
-    box-shadow: 0 0 0 3px rgba(91,174,110,0.12);
+.recap-item:last-child { border-bottom: none; }
+
+.recap-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
+.recap-label i { color: var(--color-green); font-size: 0.8rem; }
+
+.recap-value {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ── Prix total ── */
 .prix-total-block {
     background: rgba(91,174,110,0.06);
     border: 1px solid rgba(91,174,110,0.2);
@@ -216,6 +234,7 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
 
 .prix-total-value sup { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
 
+/* ── Bouton ── */
 .btn-submit {
     width: 100%; padding: 13px;
     background: var(--primary); color: var(--white);

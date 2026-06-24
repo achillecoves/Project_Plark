@@ -36,7 +36,6 @@ $role = $_SESSION['role'] ?? '';
     <li><a href="#pricing">Tarifs</a></li>
     <li class="nav-separator" aria-hidden="true"></li>
     <li><a href="reservation.php">Réserver</a></li>
-    <li><a href="#">Contact</a></li>
   </ul>
 
   <div class="nav-actions" id="navActions">

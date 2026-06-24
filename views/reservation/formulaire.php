@@ -1,7 +1,22 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['id_user'])) { header('Location: /login.php'); exit; }
-$username = $_SESSION['username'] ?? '';
+$username  = $_SESSION['username'] ?? '';
+$dateDebut = $_GET['date_debut']   ?? '';
+$duree     = (int)($_GET['duree_heures'] ?? 1);
+
+function calculerPrix(string $dateDebut, int $duree, float $prixHeure): float {
+    $prix  = 0.0;
+    $debut = new DateTime($dateDebut);
+    for ($i = 0; $i < $duree; $i++) {
+        $heure  = (int)$debut->format('H');
+        $prix  += ($heure >= 7 && $heure < 19) ? $prixHeure : $prixHeure - 1;
+        $debut->modify('+1 hour');
+    }
+    return $prix;
+}
+
+$prixTotal = $dateDebut ? calculerPrix($dateDebut, $duree, (float)$place['prix_heure']) : 0.0;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -31,8 +46,9 @@ $username = $_SESSION['username'] ?? '';
     <li><a href="/reservation.php">Réserver</a></li>
   </ul>
   <div class="nav-actions">
-    <span class="btn btn-ghost"><i class="fa-solid fa-user"></i> <?= htmlspecialchars($username) ?></span>
-    <a href="/reservation.php?action=mes-reservations" class="btn btn-ghost">Mes réservations</a>
+    <a href="profile.php" class="btn btn-ghost">
+      <i class="fa-solid fa-user"></i> <?= htmlspecialchars($username) ?>
+    </a>
     <a href="/logout.php" class="btn btn-primary">Se déconnecter</a>
   </div>
 </nav>
@@ -41,13 +57,13 @@ $username = $_SESSION['username'] ?? '';
 
   <!-- Panneau gauche -->
   <div class="reservation-hero">
-    <a href="/reservation.php?action=places&id_parking=<?= $place['id_parking'] ?? '' ?>" class="back-link">
+    <a href="/reservation.php?action=places&id_parking=<?= $place['id_parking'] ?? '' ?><?= $dateDebut ? '&date_debut=' . urlencode($dateDebut) . '&duree_heures=' . $duree : '' ?>" class="back-link">
       <i class="fa-solid fa-arrow-left"></i> Retour aux places
     </a>
     <div>
       <span class="section-label">Réservation</span>
       <h1>Place <?= htmlspecialchars($place['numero_place']) ?></h1>
-      <p class="hero-desc">Renseignez vos horaires pour finaliser votre réservation.</p>
+      <p class="hero-desc">Vérifiez les détails de votre réservation avant de confirmer.</p>
     </div>
     <div class="place-info">
       <div class="place-info-item">
@@ -55,13 +71,17 @@ $username = $_SESSION['username'] ?? '';
         <span class="info-value"><?= htmlspecialchars(ucfirst($place['type_place'])) ?></span>
       </div>
       <div class="place-info-item">
-        <span class="info-label"><i class="fa-solid fa-clock"></i> Tarif</span>
+        <span class="info-label"><i class="fa-solid fa-sun"></i> Tarif jour</span>
         <span class="info-value"><?= number_format($place['prix_heure'], 2) ?> €/h</span>
+      </div>
+      <div class="place-info-item">
+        <span class="info-label"><i class="fa-solid fa-moon"></i> Tarif nuit</span>
+        <span class="info-value"><?= number_format($place['prix_heure'] - 1, 2) ?> €/h</span>
       </div>
     </div>
     <div class="hero-badge">
       <i class="fa-solid fa-circle-check"></i>
-      Disponible maintenant
+      Disponible sur ce créneau
     </div>
   </div>
 
@@ -70,40 +90,58 @@ $username = $_SESSION['username'] ?? '';
     <div class="form-card">
       <div class="form-card-title">
         <i class="fa-solid fa-calendar-check" style="color:var(--color-green); margin-right:8px;"></i>
-        Choisissez vos horaires
+        Récapitulatif de la réservation
       </div>
+
       <form method="post" action="/reservation.php?action=confirmer">
-        <input type="hidden" name="id_place" value="<?= $place['id_place'] ?>">
+        <input type="hidden" name="id_place"     value="<?= $place['id_place'] ?>">
+        <input type="hidden" name="date_debut"   value="<?= htmlspecialchars($dateDebut) ?>">
+        <input type="hidden" name="duree_heures" value="<?= $duree ?>">
+
         <div style="display:flex; flex-direction:column; gap:16px;">
-          <div class="form-group">
-            <label for="date_debut">
-              <i class="fa-solid fa-calendar-day"></i>
-              Date et heure de début
-            </label>
-            <input type="datetime-local" id="date_debut" name="date_debut" required
-                   min="<?= date('Y-m-d\TH:i') ?>">
+
+          <div class="recap-block">
+            <div class="recap-item">
+              <span class="recap-label">
+                <i class="fa-solid fa-calendar-day"></i> Date de début
+              </span>
+              <span class="recap-value">
+                <?= $dateDebut ? date('d/m/Y à H\hi', strtotime($dateDebut)) : '—' ?>
+              </span>
+            </div>
+            <div class="recap-item">
+              <span class="recap-label">
+                <i class="fa-solid fa-hourglass-half"></i> Durée
+              </span>
+              <span class="recap-value"><?= $duree ?>h</span>
+            </div>
+            <div class="recap-item">
+              <span class="recap-label">
+                <i class="fa-solid fa-flag-checkered"></i> Fin prévue
+              </span>
+              <span class="recap-value">
+                <?php if ($dateDebut): ?>
+                  <?= date('d/m/Y à H\hi', strtotime($dateDebut) + $duree * 3600) ?>
+                <?php else: ?>—<?php endif; ?>
+              </span>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="duree_heures">
-              <i class="fa-solid fa-hourglass-half"></i>
-              Durée (en heures)
-            </label>
-            <input type="number" id="duree_heures" name="duree_heures"
-                   min="1" max="24" value="1" required>
-          </div>
+
           <div class="prix-total-block">
             <span class="prix-total-label">
               <i class="fa-solid fa-receipt"></i>
-              Prix total estimé
+              Prix total
             </span>
             <div class="prix-total-value">
-              <span id="prix-total"><?= number_format($place['prix_heure'], 2) ?></span><sup> €</sup>
+              <span><?= number_format($prixTotal, 2) ?></span><sup> €</sup>
             </div>
           </div>
+
           <button type="submit" class="btn-submit">
             <i class="fa-solid fa-lock"></i>
             Confirmer la réservation
           </button>
+
         </div>
       </form>
     </div>
@@ -119,12 +157,6 @@ $username = $_SESSION['username'] ?? '';
 <script>
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
-  });
-  const prixHeure  = <?= $place['prix_heure'] ?>;
-  const dureeInput = document.getElementById('duree_heures');
-  const prixTotal  = document.getElementById('prix-total');
-  dureeInput.addEventListener('input', () => {
-    prixTotal.textContent = (prixHeure * Math.max(1, dureeInput.value)).toFixed(2);
   });
 </script>
 

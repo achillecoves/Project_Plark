@@ -8,7 +8,6 @@
     --color-text:        #2F3437;
     --color-border:      #E6E6E6;
     --primary:           var(--color-text);
-    --accent:            var(--color-green);
     --surface:           var(--color-surface);
     --white:             var(--color-white);
     --text-muted:        #6b7b80;
@@ -16,6 +15,14 @@
     --font-display:      'Satoshi', sans-serif;
     --font-body:         'Inter', sans-serif;
     --nav-height:        72px;
+
+    /* Couleurs tarifs */
+    --day-color:         #d97706;
+    --day-bg:            rgba(217, 119, 6, 0.08);
+    --day-border:        rgba(217, 119, 6, 0.2);
+    --night-color:       #6366f1;
+    --night-bg:          rgba(99, 102, 241, 0.08);
+    --night-border:      rgba(99, 102, 241, 0.2);
 }
 
 html { scroll-behavior: smooth; }
@@ -57,10 +64,7 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
 
 .logo-icon img { width: 150%; height: 150%; object-fit: contain; border-radius: 6px; }
 
-.nav-links {
-    display: flex; align-items: center;
-    gap: 36px; list-style: none;
-}
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
 
 .nav-links a {
     text-decoration: none; color: var(--text-muted);
@@ -106,8 +110,7 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
 .back-link {
     display: inline-flex; align-items: center; gap: 8px;
     color: var(--text-muted); font-size: 0.875rem;
-    text-decoration: none; margin-bottom: 16px;
-    transition: color 0.2s;
+    text-decoration: none; margin-bottom: 16px; transition: color 0.2s;
 }
 
 .back-link:hover { color: var(--primary); }
@@ -129,20 +132,68 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
     font-weight: 600; white-space: nowrap;
 }
 
-/* ── Grid ── */
-.places-section { padding: 56px 8% 100px; }
+/* ── Filtre ── */
+.filter-section { padding: 40px 8% 0; }
+
+.filter-form {
+    display: flex; align-items: flex-end;
+    flex-wrap: wrap; gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 28px;
+}
+
+.filter-group {
+    display: flex; flex-direction: column; gap: 6px;
+    flex: 1; min-width: 100px;
+}
+
+.filter-group label {
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+}
+
+.select-date {
+    padding: 10px 12px; border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--primary);
+    font-family: var(--font-body); font-size: 0.9rem;
+    cursor: pointer; transition: border-color 0.2s; width: 100%;
+}
+
+.select-date:focus { outline: none; border-color: var(--color-green); }
+
+.filter-actions {
+    display: flex; align-items: center;
+    gap: 10px; flex-wrap: wrap; padding-top: 20px;
+}
+
+.filter-result {
+    margin-top: 16px; color: var(--text-muted);
+    font-size: 0.875rem;
+    display: flex; align-items: center; gap: 8px;
+}
+
+.filter-result i { color: var(--color-green); }
+.filter-result strong { color: var(--primary); }
+
+/* ── Grid places ── */
+.places-section { padding: 40px 8% 100px; }
 
 .places-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px; margin-top: 8px;
+    gap: 24px;
 }
 
+/* ── Place card ── */
 .place-card {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 16px; padding: 32px 28px;
-    display: flex; flex-direction: column; gap: 12px;
+    border-radius: 16px; padding: 24px;
+    display: flex; flex-direction: column; gap: 16px;
     transition: all 0.3s;
 }
 
@@ -152,10 +203,15 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
     box-shadow: 0 12px 40px rgba(91,174,110,0.12);
 }
 
+/* Header : icône + nom */
+.place-card-header {
+    display: flex; align-items: center; gap: 14px;
+}
+
 .place-card-icon {
-    width: 52px; height: 52px; border-radius: 12px;
+    width: 48px; height: 48px; border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; flex-shrink: 0;
+    font-size: 1.3rem; flex-shrink: 0;
 }
 
 .type-standard   .place-card-icon { background: rgba(91,174,110,0.12);  color: var(--color-green); }
@@ -164,26 +220,80 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
 .type-electrique .place-card-icon { background: rgba(234,179,8,0.12);    color: #eab308; }
 .type-moto       .place-card-icon { background: rgba(239,68,68,0.12);    color: #ef4444; }
 
-.place-card h3 {
+.place-card-header h3 {
     font-family: var(--font-display);
-    font-size: 1.1rem; font-weight: 700;
-    color: var(--primary); margin-top: 4px;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--primary);
 }
 
 .place-card-type {
-    display: flex; align-items: center; gap: 8px;
-    color: var(--text-muted); font-size: 0.875rem;
+    display: flex; align-items: center; gap: 6px;
+    color: var(--text-muted); font-size: 0.8rem;
+    margin-top: 3px;
 }
 
-.place-card-type i { color: var(--color-green); flex-shrink: 0; }
+.place-card-type i { color: var(--color-green); font-size: 0.75rem; }
 
-.place-card-price {
+/* ── Bloc tarifs ── */
+.price-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.price-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.price-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.price-pill.day {
+    background: var(--day-bg);
+    border: 1px solid var(--day-border);
+    color: var(--day-color);
+}
+
+.price-pill.night {
+    background: var(--night-bg);
+    border: 1px solid var(--night-border);
+    color: var(--night-color);
+}
+
+.price-pill i { font-size: 0.72rem; }
+
+.price-hours {
+    font-weight: 400;
+    opacity: 0.75;
+    font-size: 0.72rem;
+}
+
+.price-value {
     font-family: var(--font-display);
-    font-size: 1.35rem; font-weight: 800; color: var(--primary);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    white-space: nowrap;
 }
 
-.place-card-price span { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+.price-value small {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 2px;
+}
 
+/* ── Footer carte ── */
 .place-card-footer {
     margin-top: auto; padding-top: 16px;
     border-top: 1px solid var(--border);
@@ -210,6 +320,7 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
     50%       { opacity: 0.4; }
 }
 
+/* ── Empty state ── */
 .empty-state {
     grid-column: 1 / -1; text-align: center;
     padding: 80px 20px; color: var(--text-muted);
@@ -229,8 +340,14 @@ footer {
 .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--white); }
 .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
 
-@media (max-width: 900px) { .places-grid { grid-template-columns: repeat(2, 1fr); } }
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .places-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-form { gap: 10px; }
+}
+
 @media (max-width: 600px) {
     .places-grid { grid-template-columns: 1fr; }
     .page-hero-meta { display: none; }
+    .filter-group { min-width: calc(50% - 6px); }
 }

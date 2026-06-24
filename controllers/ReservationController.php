@@ -5,7 +5,6 @@ require_once __DIR__ . '/../config/database.php';
 
 class ReservationController {
 
-    // Vérifie que l'utilisateur est connecté
     private function authGuard(): void {
         if (empty($_SESSION['id_user'])) {
             header('Location: login.php');
@@ -13,7 +12,20 @@ class ReservationController {
         }
     }
 
-    // Affiche le formulaire de réservation
+    private function calculerPrix(string $dateDebut, int $duree, float $prixHeure): float {
+        $prix  = 0.0;
+        $debut = new DateTime($dateDebut);
+
+        for ($i = 0; $i < $duree; $i++) {
+            $heure  = (int)$debut->format('H');
+            $tarif  = ($heure >= 7 && $heure < 19) ? $prixHeure : $prixHeure - 1;
+            $prix  += $tarif;
+            $debut->modify('+1 hour');
+        }
+
+        return $prix;
+    }
+
     public function formulaire(): void {
         $this->authGuard();
         $idPlace = (int)($_GET['id_place'] ?? 0);
@@ -27,7 +39,6 @@ class ReservationController {
         require __DIR__ . '/../views/reservation/formulaire.php';
     }
 
-    // Traite le formulaire et crée la réservation
     public function confirmer(): void {
         $this->authGuard();
 
@@ -44,11 +55,15 @@ class ReservationController {
         $placeModel = new Place();
         $place      = $placeModel->getById($idPlace);
 
-        if (!$place || !$place['disponible']) {
-            die('Cette place n\'est plus disponible.');
+        if (!$place) {
+            die('Place introuvable.');
         }
 
-        $prixTotal = $place['prix_heure'] * $duree;
+        if (!$placeModel->isDisponible($idPlace, $dateDebut, $duree)) {
+            die('Cette place n\'est pas disponible sur ce créneau.');
+        }
+
+        $prixTotal = $this->calculerPrix($dateDebut, $duree, (float)$place['prix_heure']);
         $db        = Database::getInstance();
 
         $db->beginTransaction();
@@ -56,7 +71,6 @@ class ReservationController {
             $resaModel = new Reservation();
             $idResa    = $resaModel->create($idUser, $dateDebut, $duree, $prixTotal);
             $resaModel->attachPlace($idResa, $idPlace, $place['prix_heure']);
-            $placeModel->setDisponible($idPlace, false);
             $db->commit();
         } catch (Exception $e) {
             $db->rollBack();
@@ -70,7 +84,7 @@ class ReservationController {
     public function mesReservations(): void {
         $this->authGuard();
         $reservations = (new Reservation())->getByUser((int)$_SESSION['id_user']);
-        require __DIR__ . '/../views/reservation/mes-reservations.php';
+        require __DIR__ . '/../views/profile.php';
     }
 
     public function annuler(): void {
