@@ -70,7 +70,7 @@ $role = $_SESSION['role'] ?? '';
     <p>Trouvez facilement une place de parking disponible, réservez-la instantanément et payez en toute sécurité depuis votre téléphone ou votre ordinateur.</p>
 
     <div class="hero-cta">
-      <a href="register.php" class="btn btn-accent">Réserver une place</a>
+      <a href="reservation.php" class="btn btn-accent">Réserver une place</a>
       <div class="hero-stat">
       </div>
     </div>

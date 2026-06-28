@@ -2,6 +2,7 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['id_user'])) { header('Location: /login.php'); exit; }
 $username  = $_SESSION['username'] ?? '';
+$role      = $_SESSION['role']     ?? '';
 $dateDebut = $_GET['date_debut']   ?? '';
 $duree     = (int)($_GET['duree_heures'] ?? 1);
 
@@ -38,24 +39,33 @@ $prixTotal = $dateDebut ? calculerPrix($dateDebut, $duree, (float)$place['prix_h
   <a href="/index.php" class="nav-logo">
     <div class="logo-icon"><img src="/img/logo.png" alt="Logo Plark" /></div>
     Plark
+    <div class="nav-separator" aria-hidden="true"></div>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="/index.php#features">Fonctionnalités</a></li>
     <li><a href="/index.php#how-it-works">Comment faire</a></li>
     <li><a href="/index.php#pricing">Tarifs</a></li>
+    <li class="nav-separator" aria-hidden="true"></li>
     <li><a href="/reservation.php">Réserver</a></li>
   </ul>
-  <div class="nav-actions">
-    <a href="profile.php" class="btn btn-ghost">
+  <div class="nav-actions" id="navActions">
+    <?php if ($role === 'admin'): ?>
+      <a href="/admin.php" class="btn btn-ghost">
+        <i class="fa-solid fa-screwdriver-wrench"></i> Admin
+      </a>
+    <?php endif; ?>
+    <a href="/profile.php" class="btn btn-ghost">
       <i class="fa-solid fa-user"></i> <?= htmlspecialchars($username) ?>
     </a>
     <a href="/logout.php" class="btn btn-primary">Se déconnecter</a>
   </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <div class="reservation-layout">
 
-  <!-- Panneau gauche -->
   <div class="reservation-hero">
     <a href="/reservation.php?action=places&id_parking=<?= $place['id_parking'] ?? '' ?><?= $dateDebut ? '&date_debut=' . urlencode($dateDebut) . '&duree_heures=' . $duree : '' ?>" class="back-link">
       <i class="fa-solid fa-arrow-left"></i> Retour aux places
@@ -85,7 +95,6 @@ $prixTotal = $dateDebut ? calculerPrix($dateDebut, $duree, (float)$place['prix_h
     </div>
   </div>
 
-  <!-- Panneau droit -->
   <div class="reservation-form-panel">
     <div class="form-card">
       <div class="form-card-title">
@@ -99,26 +108,17 @@ $prixTotal = $dateDebut ? calculerPrix($dateDebut, $duree, (float)$place['prix_h
         <input type="hidden" name="duree_heures" value="<?= $duree ?>">
 
         <div style="display:flex; flex-direction:column; gap:16px;">
-
           <div class="recap-block">
             <div class="recap-item">
-              <span class="recap-label">
-                <i class="fa-solid fa-calendar-day"></i> Date de début
-              </span>
-              <span class="recap-value">
-                <?= $dateDebut ? date('d/m/Y à H\hi', strtotime($dateDebut)) : '—' ?>
-              </span>
+              <span class="recap-label"><i class="fa-solid fa-calendar-day"></i> Date de début</span>
+              <span class="recap-value"><?= $dateDebut ? date('d/m/Y à H\hi', strtotime($dateDebut)) : '—' ?></span>
             </div>
             <div class="recap-item">
-              <span class="recap-label">
-                <i class="fa-solid fa-hourglass-half"></i> Durée
-              </span>
+              <span class="recap-label"><i class="fa-solid fa-hourglass-half"></i> Durée</span>
               <span class="recap-value"><?= $duree ?>h</span>
             </div>
             <div class="recap-item">
-              <span class="recap-label">
-                <i class="fa-solid fa-flag-checkered"></i> Fin prévue
-              </span>
+              <span class="recap-label"><i class="fa-solid fa-flag-checkered"></i> Fin prévue</span>
               <span class="recap-value">
                 <?php if ($dateDebut): ?>
                   <?= date('d/m/Y à H\hi', strtotime($dateDebut) + $duree * 3600) ?>
@@ -129,8 +129,7 @@ $prixTotal = $dateDebut ? calculerPrix($dateDebut, $duree, (float)$place['prix_h
 
           <div class="prix-total-block">
             <span class="prix-total-label">
-              <i class="fa-solid fa-receipt"></i>
-              Prix total
+              <i class="fa-solid fa-receipt"></i> Prix total
             </span>
             <div class="prix-total-value">
               <span><?= number_format($prixTotal, 2) ?></span><sup> €</sup>
@@ -141,7 +140,6 @@ $prixTotal = $dateDebut ? calculerPrix($dateDebut, $duree, (float)$place['prix_h
             <i class="fa-solid fa-lock"></i>
             Confirmer la réservation
           </button>
-
         </div>
       </form>
     </div>
@@ -155,9 +153,19 @@ $prixTotal = $dateDebut ? calculerPrix($dateDebut, $duree, (float)$place['prix_h
 </footer>
 
 <script>
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
-  });
+const navbar     = document.getElementById('navbar');
+const hamburger  = document.getElementById('hamburger');
+const navLinks   = document.getElementById('navLinks');
+const navActions = document.getElementById('navActions');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  navActions.classList.toggle('open');
+});
 </script>
 
 </body>

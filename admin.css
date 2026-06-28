@@ -38,7 +38,6 @@ body {
     overflow-x: hidden;
 }
 
-/* ── Sidebar ─────────────────────────────────── */
 .sidebar {
     width: var(--sidebar-w);
     min-height: 100vh;
@@ -162,7 +161,6 @@ body {
 
 .sidebar-footer a:hover { color: var(--primary); }
 
-/* ── Main ────────────────────────────────────── */
 .main {
     margin-left: var(--sidebar-w);
     flex: 1;
@@ -188,7 +186,6 @@ body {
     margin-top: 4px;
 }
 
-/* ── Stats ───────────────────────────────────── */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -245,7 +242,6 @@ body {
     letter-spacing: .08em;
 }
 
-/* ── Toast ───────────────────────────────────── */
 .toast {
     position: fixed;
     top: 24px; right: 24px;
@@ -268,7 +264,6 @@ body {
 @keyframes slideIn { from { transform: translateX(60px); opacity: 0; } }
 @keyframes fadeOut { to { opacity: 0; pointer-events: none; } }
 
-/* ── Section ─────────────────────────────────── */
 .section { display: none; }
 .section.active { display: block; }
 
@@ -288,7 +283,6 @@ body {
     color: var(--primary);
 }
 
-/* ── Table ───────────────────────────────────── */
 .table-wrap {
     background: var(--white);
     border: 1px solid var(--border);
@@ -333,7 +327,6 @@ tr:hover td { background: rgba(247,246,243,.6); }
     color: var(--text-muted);
 }
 
-/* ── Badges ──────────────────────────────────── */
 .badge {
     display: inline-block;
     padding: 3px 10px;
@@ -357,7 +350,6 @@ tr:hover td { background: rgba(247,246,243,.6); }
 .badge-dispo      { background: rgba(91,174,110,.12);  color: #3a8f4d; }
 .badge-indispo    { background: rgba(224,62,62,.1);    color: var(--danger); }
 
-/* ── Buttons ─────────────────────────────────── */
 .btn {
     font-family: var(--font-body);
     font-size: 0.875rem;
@@ -403,7 +395,6 @@ tr:hover td { background: rgba(247,246,243,.6); }
 
 .actions { display: flex; gap: 6px; align-items: center; }
 
-/* ── Search ──────────────────────────────────── */
 .search-box { position: relative; }
 
 .search-box i {
@@ -416,7 +407,6 @@ tr:hover td { background: rgba(247,246,243,.6); }
 
 .search-box input { padding-left: 34px; width: 220px; }
 
-/* ── Modal ───────────────────────────────────── */
 .modal-overlay {
     display: none;
     position: fixed;
@@ -475,7 +465,6 @@ tr:hover td { background: rgba(247,246,243,.6); }
 
 .modal-body { padding: 20px 24px 24px; }
 
-/* ── Form ────────────────────────────────────── */
 .form-group { margin-bottom: 16px; }
 
 label {
@@ -542,7 +531,6 @@ input:focus, select:focus {
     border-top: 1px solid var(--border);
 }
 
-/* ── Empty state ─────────────────────────────── */
 .empty-state {
     text-align: center;
     padding: 60px 20px;
@@ -558,7 +546,6 @@ input:focus, select:focus {
     color: var(--primary);
 }
 
-/* ── Responsive ──────────────────────────────── */
 @media (max-width: 1100px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }

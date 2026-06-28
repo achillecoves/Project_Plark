@@ -2,6 +2,7 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['id_user'])) { header('Location: /login.php'); exit; }
 $username = $_SESSION['username'] ?? '';
+$role     = $_SESSION['role']     ?? '';
 
 $now       = new DateTime();
 $selJour   = (int)($_GET['jour']         ?? 0);
@@ -34,22 +35,31 @@ $moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
   <a href="/index.php" class="nav-logo">
     <div class="logo-icon"><img src="/img/logo.png" alt="Logo Plark" /></div>
     Plark
+    <div class="nav-separator" aria-hidden="true"></div>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="/index.php#features">Fonctionnalités</a></li>
     <li><a href="/index.php#how-it-works">Comment faire</a></li>
     <li><a href="/index.php#pricing">Tarifs</a></li>
+    <li class="nav-separator" aria-hidden="true"></li>
     <li><a href="/reservation.php">Réserver</a></li>
   </ul>
-  <div class="nav-actions">
-    <a href="profile.php" class="btn btn-ghost">
+  <div class="nav-actions" id="navActions">
+    <?php if ($role === 'admin'): ?>
+      <a href="/admin.php" class="btn btn-ghost">
+        <i class="fa-solid fa-screwdriver-wrench"></i> Admin
+      </a>
+    <?php endif; ?>
+    <a href="/profile.php" class="btn btn-ghost">
       <i class="fa-solid fa-user"></i> <?= htmlspecialchars($username) ?>
     </a>
     <a href="/logout.php" class="btn btn-primary">Se déconnecter</a>
   </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
-<!-- Hero -->
 <div class="page-hero">
   <div class="page-hero-inner">
     <div>
@@ -72,7 +82,6 @@ $moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
   </div>
 </div>
 
-<!-- Filtre -->
 <section class="filter-section">
   <form method="get" action="/reservation.php" class="filter-form" id="filter-form">
     <input type="hidden" name="action"     value="places">
@@ -160,7 +169,6 @@ $moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
   <?php endif; ?>
 </section>
 
-<!-- Places -->
 <section class="places-section">
   <div class="places-grid">
 
@@ -189,7 +197,6 @@ $moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
       <?php foreach ($places as $pl): ?>
         <?php $icon = $icons[$pl['type_place']] ?? 'fa-square-parking'; ?>
         <div class="place-card type-<?= htmlspecialchars($pl['type_place']) ?>">
-
           <div class="place-card-header">
             <div class="place-card-icon">
               <i class="fa-solid <?= $icon ?>"></i>
@@ -204,7 +211,7 @@ $moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
           </div>
 
           <div class="price-block">
-            <div class="price-line day">
+            <div class="price-line">
               <div class="price-pill day">
                 <i class="fa-solid fa-sun"></i>
                 <span>Journée</span>
@@ -212,7 +219,7 @@ $moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
               </div>
               <span class="price-value"><?= number_format($pl['prix_heure'], 2) ?> €<small>/h</small></span>
             </div>
-            <div class="price-line night">
+            <div class="price-line">
               <div class="price-pill night">
                 <i class="fa-solid fa-moon"></i>
                 <span>Nuit</span>
@@ -231,7 +238,6 @@ $moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
               Réserver
             </a>
           </div>
-
         </div>
       <?php endforeach; ?>
     <?php endif; ?>
@@ -245,8 +251,18 @@ $moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
 </footer>
 
 <script>
+const navbar     = document.getElementById('navbar');
+const hamburger  = document.getElementById('hamburger');
+const navLinks   = document.getElementById('navLinks');
+const navActions = document.getElementById('navActions');
+
 window.addEventListener('scroll', () => {
-  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  navActions.classList.toggle('open');
 });
 
 function soumettreFiltre() {

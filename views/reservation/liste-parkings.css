@@ -8,7 +8,6 @@
     --color-text:        #2F3437;
     --color-border:      #E6E6E6;
     --primary:           var(--color-text);
-    --accent:            var(--color-green);
     --surface:           var(--color-surface);
     --white:             var(--color-white);
     --text-muted:        #6b7b80;
@@ -27,18 +26,15 @@ body {
     overflow-x: hidden;
 }
 
-/* ── Navbar ── */
 nav {
     position: fixed;
     top: 0; left: 0; right: 0;
     height: var(--nav-height);
     background: var(--white);
     border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
+    display: flex; align-items: center;
     justify-content: space-between;
-    padding: 0 5%;
-    z-index: 100;
+    padding: 0 5%; z-index: 100;
     transition: box-shadow 0.3s;
 }
 
@@ -46,19 +42,14 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
 
 .nav-logo {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.5rem;
-    color: var(--primary);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    font-weight: 800; font-size: 1.5rem;
+    color: var(--primary); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
 }
 
 .logo-icon {
     width: 36px; height: 36px;
-    background: transparent;
-    border-radius: 8px;
+    background: transparent; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
 }
 
@@ -69,11 +60,11 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
     gap: 36px; list-style: none;
 }
 
+.nav-links .nav-separator { width: 1px; height: 18px; background: var(--border); }
+
 .nav-links a {
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.9rem; font-weight: 500;
-    transition: color 0.2s;
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
 }
 
 .nav-links a:hover { color: var(--primary); }
@@ -88,17 +79,23 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
     transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
 }
 
-.btn-ghost {
-    background: transparent; color: var(--primary);
-    border: 1.5px solid var(--border);
-}
-
+.btn-ghost { background: transparent; color: var(--primary); border: 1.5px solid var(--border); }
 .btn-ghost:hover { border-color: var(--primary); }
-
 .btn-primary { background: var(--primary); color: var(--white); }
 .btn-primary:hover { background: var(--color-green); transform: translateY(-1px); }
 
-/* ── Hero ── */
+.hamburger {
+    display: none; flex-direction: column;
+    gap: 5px; background: none; border: none;
+    cursor: pointer; padding: 4px;
+}
+
+.hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--primary); border-radius: 2px;
+    transition: all 0.3s;
+}
+
 .page-hero {
     background: var(--white);
     border-bottom: 1px solid var(--border);
@@ -130,11 +127,10 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
     background: rgba(91,174,110,0.08);
     border: 1px solid rgba(91,174,110,0.25);
     border-radius: 100px; padding: 8px 18px;
-    color: var(--color-green); font-size: 0.85rem; font-weight: 600;
-    white-space: nowrap;
+    color: var(--color-green); font-size: 0.85rem;
+    font-weight: 600; white-space: nowrap;
 }
 
-/* ── Grid ── */
 .parkings-section { padding: 56px 8% 100px; }
 
 .parkings-grid {
@@ -211,7 +207,6 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
 
 .empty-state i { font-size: 3rem; color: var(--border); margin-bottom: 16px; display: block; }
 
-/* ── Footer ── */
 footer {
     background: var(--primary);
     border-top: 1px solid rgba(255,255,255,0.08);
@@ -220,14 +215,25 @@ footer {
     justify-content: space-between; flex-wrap: wrap; gap: 20px;
 }
 
-.footer-logo {
-    font-family: var(--font-display);
-    font-weight: 800; font-size: 1.2rem; color: var(--white);
-}
-
+.footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--white); }
 .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
 
 @media (max-width: 900px) { .parkings-grid { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 700px) {
+    .hamburger { display: flex; }
+    .nav-links, .nav-actions {
+        display: none; flex-direction: column;
+        position: absolute; top: var(--nav-height);
+        left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 5%; gap: 16px;
+    }
+    .nav-links.open, .nav-actions.open { display: flex; }
+    .nav-links .nav-separator { display: none; }
+}
+
 @media (max-width: 600px) {
     .parkings-grid { grid-template-columns: 1fr; }
     .page-hero-meta { display: none; }

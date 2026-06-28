@@ -102,7 +102,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
     <p class="page-sub">Gérez vos parkings, places, réservations et utilisateurs</p>
   </div>
 
-  <!-- Stats -->
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-icon"><i class="fa-solid fa-square-parking"></i></div>
@@ -131,7 +130,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
     </div>
   </div>
 
-  <!-- ══════════════ PARKINGS ══════════════ -->
   <div id="section-parkings" class="section <?= $tab === 'parkings' ? 'active' : '' ?>">
     <div class="section-toolbar">
       <span class="section-title">Parkings <span style="color:var(--text-muted);font-weight:400">(<?= $totalParkings ?>)</span></span>
@@ -182,7 +180,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
     </div>
   </div>
 
-  <!-- ══════════════ PLACES ══════════════ -->
   <div id="section-places" class="section <?= $tab === 'places' ? 'active' : '' ?>">
     <div class="section-toolbar">
       <span class="section-title">Places <span style="color:var(--text-muted);font-weight:400">(<?= $totalPlaces ?>)</span></span>
@@ -247,7 +244,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
     </div>
   </div>
 
-  <!-- ══════════════ RÉSERVATIONS ══════════════ -->
   <div id="section-reservations" class="section <?= $tab === 'reservations' ? 'active' : '' ?>">
     <div class="section-toolbar">
       <span class="section-title">Réservations <span style="color:var(--text-muted);font-weight:400">(<?= $totalReservations ?>)</span></span>
@@ -313,7 +309,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
     </div>
   </div>
 
-  <!-- ══════════════ UTILISATEURS ══════════════ -->
   <div id="section-users" class="section <?= $tab === 'users' ? 'active' : '' ?>">
     <div class="section-toolbar">
       <span class="section-title">Utilisateurs <span style="color:var(--text-muted);font-weight:400">(<?= $totalUsers ?>)</span></span>
@@ -377,9 +372,7 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
 
 </main>
 
-<!-- ══════════════ MODALS ══════════════ -->
 
-<!-- Ajouter Parking -->
 <div class="modal-overlay" id="modal-add-parking">
   <div class="modal">
     <div class="modal-header">
@@ -407,7 +400,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
   </div>
 </div>
 
-<!-- Modifier Parking -->
 <div class="modal-overlay" id="modal-edit-parking">
   <div class="modal">
     <div class="modal-header">
@@ -436,7 +428,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
   </div>
 </div>
 
-<!-- Ajouter Place -->
 <div class="modal-overlay" id="modal-add-place">
   <div class="modal">
     <div class="modal-header">
@@ -489,7 +480,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
   </div>
 </div>
 
-<!-- Modifier Place -->
 <div class="modal-overlay" id="modal-edit-place">
   <div class="modal">
     <div class="modal-header">
@@ -539,7 +529,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
   </div>
 </div>
 
-<!-- Modifier Réservation -->
 <div class="modal-overlay" id="modal-edit-resa">
   <div class="modal">
     <div class="modal-header">
@@ -569,7 +558,6 @@ $chiffreAffaires   = array_sum(array_column($reservations, 'prix_total'));
   </div>
 </div>
 
-<!-- Modifier Utilisateur -->
 <div class="modal-overlay" id="modal-edit-user">
   <div class="modal">
     <div class="modal-header">

@@ -2,6 +2,7 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['id_user'])) { header('Location: /login.php'); exit; }
 $username = $_SESSION['username'] ?? '';
+$role     = $_SESSION['role']     ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -23,17 +24,29 @@ $username = $_SESSION['username'] ?? '';
   <a href="/index.php" class="nav-logo">
     <div class="logo-icon"><img src="/img/logo.png" alt="Logo Plark" /></div>
     Plark
+    <div class="nav-separator" aria-hidden="true"></div>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="/index.php#features">Fonctionnalités</a></li>
     <li><a href="/index.php#how-it-works">Comment faire</a></li>
     <li><a href="/index.php#pricing">Tarifs</a></li>
+    <li class="nav-separator" aria-hidden="true"></li>
     <li><a href="/reservation.php">Réserver</a></li>
   </ul>
-  <div class="nav-actions">
-    <a href="profile.php" class="btn btn-ghost"> <i class="fa-solid fa-user"> </i> <?= htmlspecialchars($username) ?> </a>
+  <div class="nav-actions" id="navActions">
+    <?php if ($role === 'admin'): ?>
+      <a href="/admin.php" class="btn btn-ghost">
+        <i class="fa-solid fa-screwdriver-wrench"></i> Admin
+      </a>
+    <?php endif; ?>
+    <a href="/profile.php" class="btn btn-ghost">
+      <i class="fa-solid fa-user"></i> <?= htmlspecialchars($username) ?>
+    </a>
     <a href="/logout.php" class="btn btn-primary">Se déconnecter</a>
   </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <div class="page-hero">
@@ -89,10 +102,19 @@ $username = $_SESSION['username'] ?? '';
 </footer>
 
 <script>
-  document.getElementById('navbar').addEventListener('scroll', () => {}, { passive: true });
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
-  });
+const navbar    = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
+const navActions= document.getElementById('navActions');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  navActions.classList.toggle('open');
+});
 </script>
 
 </body>

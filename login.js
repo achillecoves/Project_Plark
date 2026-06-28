@@ -4,7 +4,6 @@ const togglePwdIcon = document.getElementById('togglePwdIcon');
 const passwordInput = document.getElementById('password');
 
 
-// Gestion de l'affichage du mot de passe ou non
 if (togglePwd && passwordInput) {
   togglePwd.addEventListener('click', () => {
 
@@ -24,7 +23,6 @@ if (togglePwd && passwordInput) {
 }
 
 
-// Tu es directement sur le premier case du formulaire
 const firstInput = document.querySelector('.auth-form input');
 if (firstInput) firstInput.focus();
 
